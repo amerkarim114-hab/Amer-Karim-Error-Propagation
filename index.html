@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Error Propagation Calculator</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px}
+input.wide{width:220px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.out td:first-child{color:var(--dim);width:42%}
+.err{color:#ff8a8a}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Error Propagation Calculator</h1>
+  <p>Combine measurements with uncertainties for the lab report: add, subtract, multiply, divide and powers, percent error, and the mean of repeated readings. Results are rounded the way a lab report expects. Built for Thanawiya physics by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Two measurements</h2>
+    <p class="hint">Example: 2.0 ± 0.1 times 3.0 ± 0.3.</p>
+    <div class="row">
+      <label>Value A<input id="ta" type="number" value="2" step="any"></label>
+      <label>± A<input id="tda" type="number" value="0.1" step="any"></label>
+      <label>Operation<select id="top"><option value="mul">A × B</option><option value="div">A ÷ B</option><option value="add">A + B</option><option value="sub">A − B</option></select></label>
+      <label>Value B<input id="tb" type="number" value="3" step="any"></label>
+      <label>± B<input id="tdb" type="number" value="0.3" step="any"></label>
+      <button id="btnTwo">Combine</button>
+    </div>
+    <div class="out" id="outTwo"></div>
+  </section>
+  <section class="card">
+    <h2>2. A power</h2>
+    <p class="hint">x^n with n any number: 2 for an area from a length, 0.5 for a square root, −1 for a reciprocal.</p>
+    <div class="row">
+      <label>Value x<input id="px" type="number" value="4" step="any"></label>
+      <label>± x<input id="pdx" type="number" value="0.2" step="any"></label>
+      <label>Power n<input id="pn" type="number" value="2" step="any"></label>
+      <button id="btnPow">Raise to a power</button>
+    </div>
+    <div class="out" id="outPow"></div>
+  </section>
+  <section class="card">
+    <h2>3. Percent error</h2>
+    <p class="hint">How far your measured value is from the accepted one.</p>
+    <div class="row">
+      <label>Measured<input id="em" type="number" value="9.6" step="any"></label>
+      <label>Accepted<input id="ea" type="number" value="9.8" step="any"></label>
+      <button id="btnPct">Percent error</button>
+    </div>
+    <div class="out" id="outPct"></div>
+  </section>
+  <section class="card">
+    <h2>4. Repeated readings</h2>
+    <p class="hint">Paste your readings separated by spaces, commas or semicolons.</p>
+    <div class="row">
+      <label>Readings<input id="ml" class="wide" type="text" value="10.1 9.9 10.0 10.2 9.8"></label>
+      <button id="btnMean">Mean and spread</button>
+    </div>
+    <div class="out" id="outMean"></div>
+  </section>
+</main>
+<footer>Amer Karim · error propagation tool · independent errors use quadrature, worst case adds directly.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = $(id).value; if (String(v).trim() === '') return NaN; return Number(v); }
+function fmt(v, dp){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var p = Math.pow(10, dp === undefined ? 4 : dp), r = Math.round(v * p) / p;
+  if (Object.is(r, -0)) r = 0;
+  return String(r);
+}
+function table(el, pairs){
+  var h = '<table>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  el.innerHTML = h + '</table>';
+}
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+
+function pair(r){ return r.ok ? r : null; }
+function rows(r, label){
+  var rep = ErrLib.report(r.value, r.quad), repL = ErrLib.report(r.value, r.linear);
+  return [[label, fmt(r.value, 6)], ['Uncertainty, independent errors (add in quadrature)', fmt(r.quad, 6)], ['Reported result', rep ? rep.text : '—'], ['Percentage uncertainty', r.relQuad === null ? '—' : fmt(r.relQuad, 3) + ' %'],
+    ['Worst case (add directly)', fmt(r.linear, 6)], ['Worst case reported', repL ? repL.text : '—']];
+}
+$('btnTwo').onclick = function(){
+  var a = num('ta'), da = num('tda'), b = num('tb'), db = num('tdb'), op = $('top').value;
+  var f = { add: ErrLib.add, sub: ErrLib.sub, mul: ErrLib.mul, div: ErrLib.div }[op];
+  var r = f(a, da, b, db);
+  if (!r.ok) { fail($('outTwo'), r.reason); return; }
+  table($('outTwo'), rows(r, 'Result'));
+};
+$('btnPow').onclick = function(){
+  var r = ErrLib.power(num('px'), num('pdx'), num('pn'));
+  if (!r.ok) { fail($('outPow'), r.reason); return; }
+  table($('outPow'), rows(r, 'x^n'));
+};
+$('btnPct').onclick = function(){
+  var r = ErrLib.percentError(num('em'), num('ea'));
+  if (!r.ok) { fail($('outPct'), r.reason); return; }
+  table($('outPct'), [['Error (measured − accepted)', fmt(r.error, 6)], ['Percent error', fmt(r.percent, 3) + ' %'], ['Size of the percent error', fmt(r.absPercent, 3) + ' %']]);
+};
+$('btnMean').onclick = function(){
+  var p = ErrLib.parseList($('ml').value);
+  if (!p.ok) { fail($('outMean'), p.reason); return; }
+  var m = ErrLib.mean(p.values);
+  if (!m.ok) { fail($('outMean'), m.reason); return; }
+  var out = [['Readings', String(m.n)], ['Mean', fmt(m.mean, 6)]];
+  if (m.sd === null) out.push(['Spread', 'one reading, so no spread can be found']);
+  else { var rep = ErrLib.report(m.mean, m.se); out.push(['Sample standard deviation', fmt(m.sd, 6)], ['Standard error of the mean', fmt(m.se, 6)], ['Half the range (simple estimate)', fmt(m.halfRange, 6)], ['Reported mean', rep ? rep.text : '—']); }
+  table($('outMean'), out);
+};
+
+</script>
+</body>
+</html>
