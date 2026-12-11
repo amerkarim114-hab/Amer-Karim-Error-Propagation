@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-error-propagation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Error propagation and lab statistics for Thanawiya physics reports, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
