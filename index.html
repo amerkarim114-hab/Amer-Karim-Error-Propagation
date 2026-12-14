@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim â Error Propagation Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Error Propagation Calculator</h1>
+  <p>Combine measurements with uncertainties for the lab report: add, subtract, multiply, divide and powers, percent error, and the mean of repeated readings. Results are rounded the way a lab report expects. Built for Thanawiya physics by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Two measurements</h2>
+    <p class="hint">Example: 2.0 Â± 0.1 times 3.0 Â± 0.3.</p>
+    <div class="row">
+      <label>Value A<input id="ta" type="number" value="2" step="any"></label>
+      <label>Â± A<input id="tda" type="number" value="0.1" step="any"></label>
+      <label>Operation<select id="top"><option value="mul">A Ã B</option><option value="div">A Ã· B</option><option value="add">A + B</option><option value="sub">A â B</option></select></label>
+      <label>Value B<input id="tb" type="number" value="3" step="any"></label>
+      <label>Â± B<input id="tdb" type="number" value="0.3" step="any"></label>
+      <button id="btnTwo">Combine</button>
+    </div>
+    <div class="out" id="outTwo"></div>
+  </section>
+  <section class="card">
+    <h2>2. A power</h2>
+    <p class="hint">x^n with n any number: 2 for an area from a length, 0.5 for a square root, â1 for a reciprocal.</p>
+    <div class="row">
+      <label>Value x<input id="px" type="number" value="4" step="any"></label>
+      <label>Â± x<input id="pdx" type="number" value="0.2" step="any"></label>
+      <label>Power n<input id="pn" type="number" value="2" step="any"></label>
+      <button id="btnPow">Raise to a power</button>
+    </div>
+    <div class="out" id="outPow"></div>
+  </section>
+  <section class="card">
+    <h2>3. Percent error</h2>
+    <p class="hint">How far your measured value is from the accepted one.</p>
+    <div class="row">
+      <label>Measured<input id="em" type="number" value="9.6" step="any"></label>
+      <label>Accepted<input id="ea" type="number" value="9.8" step="any"></label>
+      <button id="btnPct">Percent error</button>
+    </div>
+    <div class="out" id="outPct"></div>
+  </section>
+  <section class="card">
+    <h2>4. Repeated readings</h2>
+    <p class="hint">Paste your readings separated by spaces, commas or semicolons.</p>
+    <div class="row">
+      <label>Readings<input id="ml" class="wide" type="text" value="10.1 9.9 10.0 10.2 9.8"></label>
+      <button id="btnMean">Mean and spread</button>
+    </div>
+    <div class="out" id="outMean"></div>
+  </section>
+</main>
+<footer>Amer Karim Â· error propagation tool Â· independent errors use quadrature, worst case adds directly.</footer>
+<script src="lib.js"></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
