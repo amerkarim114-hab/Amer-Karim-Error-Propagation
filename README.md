@@ -2,8 +2,7 @@
 
 The uncertainty arithmetic a lab report needs: adding, subtracting, multiplying, dividing, powers,
 scaling, percent error, the statistics of repeated readings, and the rule for writing the answer with
-the uncertainty rounded properly. Every number on the page comes from `lib.js`, the file the test
-suite runs.
+the uncertainty rounded properly.
 
 Built by **Amer Karim**.
 
@@ -13,62 +12,59 @@ Built by **Amer Karim**.
 ## The rules it applies
 
 ```
-add, subtract:   Δ = √(Δa² + Δb²)            (worst case: Δa + Δb)
-multiply, divide: Δ = |value| √((Δa/a)² + (Δb/b)²)
-power xⁿ:        Δ = |n| (Δx/|x|) |xⁿ|
-scale by k:      Δ = |k| Δx
-repeated readings: sample sd with n − 1, standard error sd/√n, half range (max − min)/2
-writing it down: the uncertainty to one significant figure, two if it starts with 1
+add, subtract:    Î = â(ÎaÂ² + ÎbÂ²)           (worst case: Îa + Îb)
+multiply, divide: Î = |value| â((Îa/a)Â² + (Îb/b)Â²)
+power xâ¿:         Î = |n| (Îx/|x|) |xâ¿|
+scale by k:       Î = |k| Îx
+repeated readings: sample sd with n â 1, standard error sd/ân, half range (max â min)/2
+writing it down:  the uncertainty to one significant figure, two if it starts with 1
 ```
 
 The page shows both the quadrature answer and the worst-case answer, because school reports use both.
 
+## The files
+
+| File | What it does |
+| --- | --- |
+| `index.html`, `style.css` | the page: the same four panels, the same words, the same ids |
+| `lib.js` | the rules in JavaScript; the page and the tests both use this file |
+| `app.mjs` | reads the fields, calls `lib.js`, writes the table |
+| `cli.mjs` | the same rules as a command line, one command per line |
+| `logic.py`, `logic.cpp`, `Logic.java` | the same rules in Python, C++ and Java |
+| `cases.json` | 29 fixtures, each storing the whole expected output line |
+| `verify.py` | runs the fixtures through all four languages and compares the text |
+| `logic.test.mjs`, `test/errors.test.mjs` | the worked examples, asserted with node |
+
+## Running it
+
+```
+node --test          # the worked examples
+python3 verify.py    # the same 29 fixtures in JavaScript, Python, C++ and Java
+node cli.mjs "add 12.3 0.2 4.5 0.3"
+```
+
+The command line takes one command per line on stdin:
+
+```
+add a da b db      sub a da b db      mul a da b db      div a da b db
+power x dx n       scale k x dx       pct measured accepted
+mean v1 v2 ...     report value unc
+```
+
+## Two decisions that keep the four languages identical
+
+- **Quadrature is written `sqrt(a*a + b*b)`**, not `hypot`. `hypot` is allowed to differ in the last
+  digit between libraries, and the fixtures compare text, so all four do the same three operations.
+- **Every number is written down by one function, `fmtNum`**, which rounds half away from zero at the
+  requested number of decimals. Language formatters disagree on halves (Java and Python round half to
+  even, `printf` follows the hardware mode), so the rule is written out instead of borrowed.
+
 ## Worked examples the tests assert
 
-- **12.3 ± 0.2 plus 4.5 ± 0.3** = 16.8 with uncertainty **0.3606** (quadrature) or **0.5** (worst case).
-- **4 ± 0.1 times 5 ± 0.2** = 20 with uncertainty **0.9434**, which is the relative rule, not the
+- **12.3 Â± 0.2 plus 4.5 Â± 0.3** = 16.8 with uncertainty **0.360555** (quadrature) or **0.5** (worst case).
+- **4 Â± 0.1 times 5 Â± 0.2** = 20 with uncertainty **0.943398**, which is the relative rule, not the
   addition rule.
-- **2 ± 0.05 cubed** = 8 with uncertainty **0.6**, three times the relative uncertainty.
-- **Readings 9.8, 9.9, 9.7, 9.85:** mean **9.8125**, sample sd **0.0854** (dividing by n − 1 = 3, not
-  by 4), standard error **0.0427**, half range **0.1000**.
-- **9.6 measured against 9.8 accepted:** −0.2, which is **−2.0408 %**.
-- **Writing it down:** 9.8125 with 0.12 becomes **9.81 ± 0.12**; 0.1234 with 0.0056 becomes
-  **0.123 ± 0.006**; 1234 with 30 becomes **1230 ± 30**.
-
-## What the tests also check
-
-- A subtraction uses the same quadrature rule as an addition.
-- Scaling with a negative factor uses the size of the factor.
-- Refusals: a non-number, a negative uncertainty, a zero value in a product or quotient (no relative
-  uncertainty exists), division by zero, a fractional power of a negative number, and a zero accepted
-  value in percent error. A whole power of a negative number is allowed.
-- 200 seeded random cases where the quadrature uncertainty never exceeds the linear sum and is never
-  smaller than the larger input uncertainty.
-
-This repo needed no bug fix in the library: the suite passed against the shipped code (one of my own
-expectations for a negative accepted value was wrong; the library was right).
-
-## Tests
-
-```bash
-npm test          # node --test, 11 groups
-```
-
-## Layout
-
-```
-index.html   the page: the five rules, the readings box, the rounding preview
-lib.js       the library (UMD: browser global ErrLib, or require in Node)
-test/        node:test suite against lib.js
-```
-
-## Limits
-
-- Independent, uncorrelated uncertainties only: no covariance term.
-- The quadrature rule assumes the inputs are independent, which the page states.
-- The rounding rule is the school convention (one significant figure, two when it starts with 1), not
-  every journal's convention.
-
-## License
-
-MIT, Copyright (c) 2026 Amer Karim. See [LICENSE](LICENSE).
+- **Repeated readings 9.8, 9.9, 9.7, 9.85** = mean **9.8125**, sample sd **0.085391**, standard error
+  **0.042696**, half range **0.1**.
+- **Writing 9.8125 Â± 0.12 down** gives **9.81 Â± 0.12**; the uncertainty takes two figures because it
+  starts with 1. Writing 1234 Â± 30 down gives **1230 Â± 30**.
