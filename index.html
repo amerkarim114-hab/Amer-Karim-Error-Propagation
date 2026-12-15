@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Error Propagation Calculator</title>
+<title>Amer Karim &mdash; Error Propagation Calculator</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,23 +14,23 @@
 <main>
   <section class="card">
     <h2>1. Two measurements</h2>
-    <p class="hint">Example: 2.0 ± 0.1 times 3.0 ± 0.3.</p>
+    <p class="hint">Example: 2.0 &plusmn; 0.1 times 3.0 &plusmn; 0.3.</p>
     <div class="row">
       <label>Value A<input id="ta" type="number" value="2" step="any"></label>
-      <label>± A<input id="tda" type="number" value="0.1" step="any"></label>
-      <label>Operation<select id="top"><option value="mul">A × B</option><option value="div">A ÷ B</option><option value="add">A + B</option><option value="sub">A − B</option></select></label>
+      <label>&plusmn; A<input id="tda" type="number" value="0.1" step="any"></label>
+      <label>Operation<select id="top"><option value="mul">A &times; B</option><option value="div">A &divide; B</option><option value="add">A + B</option><option value="sub">A &minus; B</option></select></label>
       <label>Value B<input id="tb" type="number" value="3" step="any"></label>
-      <label>± B<input id="tdb" type="number" value="0.3" step="any"></label>
+      <label>&plusmn; B<input id="tdb" type="number" value="0.3" step="any"></label>
       <button id="btnTwo">Combine</button>
     </div>
     <div class="out" id="outTwo"></div>
   </section>
   <section class="card">
     <h2>2. A power</h2>
-    <p class="hint">x^n with n any number: 2 for an area from a length, 0.5 for a square root, −1 for a reciprocal.</p>
+    <p class="hint">x^n with n any number: 2 for an area from a length, 0.5 for a square root, &minus;1 for a reciprocal.</p>
     <div class="row">
       <label>Value x<input id="px" type="number" value="4" step="any"></label>
-      <label>± x<input id="pdx" type="number" value="0.2" step="any"></label>
+      <label>&plusmn; x<input id="pdx" type="number" value="0.2" step="any"></label>
       <label>Power n<input id="pn" type="number" value="2" step="any"></label>
       <button id="btnPow">Raise to a power</button>
     </div>
@@ -56,7 +56,7 @@
     <div class="out" id="outMean"></div>
   </section>
 </main>
-<footer>Amer Karim · error propagation tool · independent errors use quadrature, worst case adds directly.</footer>
+<footer>Amer Karim &middot; error propagation tool &middot; independent errors use quadrature, worst case adds directly.</footer>
 <script src="lib.js"></script>
 <script type="module" src="app.mjs"></script>
 </body>
