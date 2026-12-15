@@ -72,32 +72,32 @@
   {
     "name": "reportTwoSig",
     "input": "report 9.8125 0.12",
-    "expected": "OK 9.81 ± 0.12"
+    "expected": "OK 9.81 \u00b1 0.12"
   },
   {
     "name": "reportOneSig",
     "input": "report 9.8125 0.4",
-    "expected": "OK 9.8 ± 0.4"
+    "expected": "OK 9.8 \u00b1 0.4"
   },
   {
     "name": "reportLarge",
     "input": "report 1234 30",
-    "expected": "OK 1230 ± 30"
+    "expected": "OK 1230 \u00b1 30"
   },
   {
     "name": "reportSmall",
     "input": "report 0.1234 0.0056",
-    "expected": "OK 0.123 ± 0.006"
+    "expected": "OK 0.123 \u00b1 0.006"
   },
   {
     "name": "reportZeroUnc",
     "input": "report 5 0",
-    "expected": "OK 5 ± 0"
+    "expected": "OK 5 \u00b1 0"
   },
   {
     "name": "reportNegativeValue",
     "input": "report -0.4125 0.035",
-    "expected": "OK -0.41 ± 0.04"
+    "expected": "OK -0.41 \u00b1 0.04"
   },
   {
     "name": "errZeroProduct",
