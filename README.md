@@ -12,11 +12,11 @@ Built by **Amer Karim**.
 ## The rules it applies
 
 ```
-add, subtract:    Δ = √(Δa² + Δb²)           (worst case: Δa + Δb)
-multiply, divide: Δ = |value| √((Δa/a)² + (Δb/b)²)
-power xⁿ:         Δ = |n| (Δx/|x|) |xⁿ|
-scale by k:       Δ = |k| Δx
-repeated readings: sample sd with n − 1, standard error sd/√n, half range (max − min)/2
+add, subtract:    delta = sqrt(deltaa^2 + deltab^2)           (worst case: deltaa + deltab)
+multiply, divide: delta = |value| sqrt((deltaa/a)^2 + (deltab/b)^2)
+power x^n:         delta = |n| (deltax/|x|) |x^n|
+scale by k:       delta = |k| deltax
+repeated readings: sample sd with n - 1, standard error sd/sqrtn, half range (max - min)/2
 writing it down:  the uncertainty to one significant figure, two if it starts with 1
 ```
 
@@ -61,10 +61,10 @@ mean v1 v2 ...     report value unc
 
 ## Worked examples the tests assert
 
-- **12.3 ± 0.2 plus 4.5 ± 0.3** = 16.8 with uncertainty **0.360555** (quadrature) or **0.5** (worst case).
-- **4 ± 0.1 times 5 ± 0.2** = 20 with uncertainty **0.943398**, which is the relative rule, not the
+- **12.3 +/- 0.2 plus 4.5 +/- 0.3** = 16.8 with uncertainty **0.360555** (quadrature) or **0.5** (worst case).
+- **4 +/- 0.1 times 5 +/- 0.2** = 20 with uncertainty **0.943398**, which is the relative rule, not the
   addition rule.
 - **Repeated readings 9.8, 9.9, 9.7, 9.85** = mean **9.8125**, sample sd **0.085391**, standard error
   **0.042696**, half range **0.1**.
-- **Writing 9.8125 ± 0.12 down** gives **9.81 ± 0.12**; the uncertainty takes two figures because it
-  starts with 1. Writing 1234 ± 30 down gives **1230 ± 30**.
+- **Writing 9.8125 +/- 0.12 down** gives **9.81 +/- 0.12**; the uncertainty takes two figures because it
+  starts with 1. Writing 1234 +/- 30 down gives **1230 +/- 30**.
